@@ -6,7 +6,7 @@
 - [ ] 5. **LC 1365:** [How Many Numbers Are Smaller Than the Current Number](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/)
 - [ ] 6. **LC 1266:** [Minimum Time Visiting All Points](https://leetcode.com/problems/minimum-time-visiting-all-points/)
 - [ ] 7. **LC 54:** [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/)
-- [ ] 8. **LC 200:** [Number of Islands](https://leetcode.com/problems/number-of-islands/)
+- [ ] 8. **LC 200:** [Number of Islands](https://leetcode.com/problems/number-of-islands/)¯
 
 ## Arrays: Two Pointers
 - [ ] 1. **LC 121:** [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
