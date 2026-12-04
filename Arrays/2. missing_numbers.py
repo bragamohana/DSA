@@ -26,3 +26,25 @@ for i in range(1,len(nums_1)+1):
         miss_num_list.append(i)
 
 print(miss_num_list)
+
+
+# read this later on space is O(1)
+# class Solution:
+#     def findDisappearedNumbers(self, nums: list[int]) -> list[int]:
+#         # Part 1: mark each number's home spot as negative
+#         for i in range(len(nums)):
+#             temp = abs(nums[i]) - 1
+#             if nums[temp] > 0:
+#                 nums[temp] *= -1
+
+#         # Part 2: spots still positive were never visited
+#         res = []
+#         for i, n in enumerate(nums):
+#             if n > 0:
+#                 res.append(i + 1)
+#         return res
+
+
+# nums = list(map(int, input("Enter numbers: ").split()))
+# sol = Solution()
+# print("Missing numbers:", sol.findDisappearedNumbers(nums))
