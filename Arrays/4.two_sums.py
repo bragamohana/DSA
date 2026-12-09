@@ -28,8 +28,11 @@
 # -109 <= target <= 109
 # Only one valid answer exists.
 
+import time
+
 
 # o(n^2) solution 
+
 text = input("enter numbers with space:")
 nums = []
 for x in text.split():
@@ -40,11 +43,34 @@ target = int(input("enter target value"))
 
 output_list=[]
 
+square_start = time.time()
 for i in range(len(nums)):
-    second_index = nums.index(target-nums[i])
-    if target-nums[i] in nums and i != second_index :
+    if target-nums[i] in nums:
+        second_index = nums.index(target-nums[i], i+1)
         output_list.extend([i,second_index])
         break
 
+square_end = (time.time()- square_start)
+print(output_list, "\n time exexuted {}".format(square_end))
 
-print(output_list)
+
+# o(n) solution using hash map 
+
+text = input("enter the numbers with space")
+nums = []
+for x in text.split():
+    nums.append(int(x))
+print(nums)
+
+target = int(input("enter target number"))
+
+one_start = time.time()
+store_hash = {}
+
+for pos, x in enumerate(nums):
+    difference = target - x
+    if difference in store_hash:
+         print([store_hash.get(difference), pos])
+         break
+    store_hash[x]=pos
+print ("\n time executed", time.time()-one_start)
