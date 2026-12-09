@@ -26,3 +26,26 @@
 # 2 <= nums.length <= 500
 # 0 <= nums[i] <= 100
 
+# class solution
+class solution:
+    def __init__ (self, input_list):
+        self.input_list = input_list
+        sorted_list = sorted(self.input_list)
+        self.d = {}
+        for pos, value in enumerate(sorted_list):
+            if value not in self.d.keys():
+                self.d[value]=pos
+        
+    def output(self):
+        output_list = []
+        for x in self.input_list:
+            output_list.append(self.d[x])
+        return output_list
+
+nums = [8,1,2,2,3]
+nums1 = [7,7,7,7]
+nums2 = [6,5,4,8]
+        
+print(solution(nums).output())
+print(solution(nums1).output())
+print(solution(nums2).output())
