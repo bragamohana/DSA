@@ -27,3 +27,24 @@
 # -109 <= nums[i] <= 109
 # -109 <= target <= 109
 # Only one valid answer exists.
+
+
+# o(n^2) solution 
+text = input("enter numbers with space:")
+nums = []
+for x in text.split():
+    nums.append(int(x))
+print(nums)
+
+target = int(input("enter target value"))
+
+output_list=[]
+
+for i in range(len(nums)):
+    second_index = nums.index(target-nums[i])
+    if target-nums[i] in nums and i != second_index :
+        output_list.extend([i,second_index])
+        break
+
+
+print(output_list)
