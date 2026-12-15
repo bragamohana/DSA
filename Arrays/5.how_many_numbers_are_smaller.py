@@ -26,14 +26,18 @@
 # 2 <= nums.length <= 500
 # 0 <= nums[i] <= 100
 
-# class solution
+
+
+import sys; print(sys.version)
+# class solution o(nlog(n))
+
 class solution:
     def __init__ (self, input_list):
         self.input_list = input_list
         sorted_list = sorted(self.input_list)
         self.d = {}
         for pos, value in enumerate(sorted_list):
-            if value not in self.d.keys():
+            if value not in self.d:
                 self.d[value]=pos
         
     def output(self):
@@ -49,3 +53,27 @@ nums2 = [6,5,4,8]
 print(solution(nums).output())
 print(solution(nums1).output())
 print(solution(nums2).output())
+
+
+# o(n) solution 
+class Solution:
+    def __init__ (self, input_list):
+        self.input_list = input_list
+        self.count=[0]*102 #since 0 <= nums[i] <= 100
+        for num in self.input_list:
+            self.count[num+1]+=1
+        
+    def output(self) -> list[int]:
+        for x in range(1,len(self.count)):
+            self.count[x] += self.count[x-1]
+        return [self.count[num] for num in self.input_list]
+
+nums = [8,1,2,2,3]
+nums1 = [7,7,7,7]
+nums2 = [6,5,4,8]
+        
+print(Solution(nums).output())
+print(Solution(nums1).output())
+print(Solution(nums2).output())
+
+# you are saving the values in +1 place because when updating the original place the old value is not lost.
