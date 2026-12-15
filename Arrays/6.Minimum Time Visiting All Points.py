@@ -38,3 +38,92 @@
 # 1 <= n <= 100
 # points[i].length == 2
 # -1000 <= points[i][0], points[i][1] <= 1000
+
+
+import sys; print(sys.version)
+
+# my own soluton... doesn't work...pure shyt...
+# finally with min values it works
+# finally works with max values
+
+class Solution:
+    def __init__(self, input_list: list[list[int]]) -> int:
+        self.input_list = input_list
+        self.steps = 0
+
+    def solve(self):
+        print(self.input_list)
+        for i in range(len(self.input_list)-1):
+            print(self.input_list[i][0], self.input_list[i][1], self.input_list[i+1][0] , self.input_list[i+1][1])
+            # difference_x = 0
+            # difference_y = 0
+            # x_temp = 0
+            # y_temp = 0
+            x1= self.input_list[i][0]
+            x2= self.input_list[i+1][0]
+            y1= self.input_list[i][1]
+            y2= self.input_list[i+1][1]
+            # self.steps += min(abs(x2-x1), abs(y2-y1)) + abs(abs(x2-x1)-abs(y2-y1))
+            self.steps += max(abs(x2-x1), abs(y2-y1))
+            print(self.steps)
+            # difference_x = x2-x1
+            # difference_y = y2-y1
+            # if y1<0 and y2<0:
+            #     x1 = -x1
+            #     x2 = -x2
+            #     y1 = -y1
+            #     y2 = -y2
+            # if abs(difference_x) > abs(difference_y):
+            #     print(x1,y1,x2,y2)
+            #     self.steps += abs(difference_y)
+            #     x_temp = x1 + abs(difference_y)
+            #     self.steps += abs(x2-x_temp)
+            # if abs(difference_x) < abs(difference_y):
+            #     self.steps += abs(difference_x)
+            #     y_temp = y1 + abs(difference_x)
+            #     self.steps += abs(y2-y_temp)
+            # if abs(difference_x) == abs(difference_y):
+            #     self.steps += abs(difference_y)
+            # x1= self.input_list[i][0]
+            # x2= self.input_list[i+1][0]
+            # y1= self.input_list[i][1]
+            # y2= self.input_list[i+1][1]
+        return self.steps
+
+
+points_1 = [[1,1],[3,4],[-1,0]]
+points_2 = [[3,2],[-2,2]]
+points_3 = [[-1,-1],[-5,-4],[1,3]]
+# user_age = int(input("Enter your age: "))
+
+# 3. Call the class with the input variables
+sol_1 = Solution(points_1)
+sol_2 = Solution(points_2)
+sol_3 = Solution(points_3)
+# 4. Call a method on the object
+print(sol_1.solve())
+print(sol_2.solve())
+print(sol_3.solve())
+# taking input 
+# n = int(input("enter number of rows:"))
+# matrix = []
+# for i in range (n):
+#     print("row", i)
+#     row = list(map(int, input().split()))
+#     matrix.append(row)
+# print(matrix)
+
+
+
+# actual solution
+class Solution:
+    def minTimeToVisitAllPoints(self, points: List[List[int]]) -> int:
+        res = 0
+        x1, y1 = points.pop()
+
+        while points:
+            x2, y2 = points.pop()
+            res += max(abs(y2-y1), abs(x2-x1))
+            x1, y1 = x2, y2
+
+        return res
