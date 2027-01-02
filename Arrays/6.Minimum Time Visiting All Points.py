@@ -52,9 +52,9 @@ class Solution:
         self.steps = 0
 
     def solve(self):
-        print(self.input_list)
+        # print(self.input_list)
         for i in range(len(self.input_list)-1):
-            print(self.input_list[i][0], self.input_list[i][1], self.input_list[i+1][0] , self.input_list[i+1][1])
+            # print(self.input_list[i][0], self.input_list[i][1], self.input_list[i+1][0] , self.input_list[i+1][1])
             # difference_x = 0
             # difference_y = 0
             # x_temp = 0
@@ -65,7 +65,7 @@ class Solution:
             y2= self.input_list[i+1][1]
             # self.steps += min(abs(x2-x1), abs(y2-y1)) + abs(abs(x2-x1)-abs(y2-y1))
             self.steps += max(abs(x2-x1), abs(y2-y1))
-            print(self.steps)
+            # print(self.steps)
             # difference_x = x2-x1
             # difference_y = y2-y1
             # if y1<0 and y2<0:
@@ -117,7 +117,7 @@ print(sol_3.solve())
 
 # actual solution
 class Solution:
-    def minTimeToVisitAllPoints(self, points: List[List[int]]) -> int:
+    def minTimeToVisitAllPoints(self, points: list[list[int]]) -> int:
         res = 0
         x1, y1 = points.pop()
 
